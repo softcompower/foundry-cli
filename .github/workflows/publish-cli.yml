@@ -54,7 +54,7 @@ jobs:
       - if: inputs.mode == 'verify'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: foundry-receipt
+          archive: false
           path: receipt.json
           if-no-files-found: error
   publish:
@@ -76,6 +76,6 @@ jobs:
       - run: node release.cjs publish
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: foundry-receipt
+          archive: false
           path: receipt.json
           if-no-files-found: error
