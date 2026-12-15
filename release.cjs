@@ -15,8 +15,12 @@ const files = [
   'apps/cli/index.js',
   'apps/cli/credentials.js',
   'apps/cli/install.js',
+  'apps/cli/github.js',
   'apps/cli/queue.js',
   'apps/cli/update.js',
+  'packages/core/github-lock.js',
+  'packages/core/queue.js',
+  'packages/core/acceptance.js',
   'packages/core/channel.js',
   'packages/core/bootstrap.js',
   'packages/core/cipher.js',
@@ -100,6 +104,8 @@ function verify(path, version, integrity) {
     const bin = join(cwd, 'node_modules', name, 'apps/cli/index.js')
     assert.equal(run(process.execPath, bin, '--version'), version)
     assert.match(run(process.execPath, bin, 'queue', '--help'), /queue status/)
+    assert.match(run(process.execPath, bin, 'lock', '--help'), /lock connect/)
+    assert.match(run(process.execPath, bin, 'acceptance', '--help'), /acceptance verify/)
     assert.match(run(process.execPath, bin, '--help'), /update --check/)
   } finally {
     rmSync(cwd, { recursive: true, force: true })
