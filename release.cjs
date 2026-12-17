@@ -22,6 +22,7 @@ const files = [
   'apps/cli/macawake.js',
   'apps/cli/miudesk.js',
   'apps/cli/legacy.js',
+  'apps/cli/onboarding.js',
   'apps/cli/github.js',
   'apps/cli/queue.js',
   'apps/cli/update.js',
