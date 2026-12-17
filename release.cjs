@@ -15,6 +15,7 @@ const files = [
   'apps/cli/index.js',
   'apps/cli/credentials.js',
   'apps/cli/ssh.js',
+  'apps/cli/migration-credentials.js',
   'apps/cli/install.js',
   'apps/cli/migrate.js',
   'apps/cli/handoff.js',
