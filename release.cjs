@@ -14,6 +14,7 @@ const sri = (data) => 'sha512-' + createHash('sha512').update(data).digest('base
 const files = [
   'apps/cli/index.js',
   'apps/cli/credentials.js',
+  'apps/cli/ssh.js',
   'apps/cli/install.js',
   'apps/cli/migrate.js',
   'apps/cli/handoff.js',
