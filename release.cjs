@@ -30,6 +30,7 @@ const files = [
   'packages/core/github-lock.js',
   'packages/core/queue.js',
   'packages/core/acceptance.js',
+  'packages/core/build-info.js',
   'packages/core/channel.js',
   'packages/core/bootstrap.js',
   'packages/core/migration.js',
