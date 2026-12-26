@@ -29,6 +29,7 @@ const files = [
   'apps/cli/update.js',
   'packages/core/github-lock.js',
   'packages/core/queue.js',
+  'packages/core/diagnostics.js',
   'packages/core/acceptance.js',
   'packages/core/build-info.js',
   'packages/core/channel.js',
