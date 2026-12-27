@@ -26,6 +26,8 @@ const files = [
   'apps/cli/onboarding.js',
   'apps/cli/github.js',
   'apps/cli/queue.js',
+  'apps/cli/db.js',
+  'packages/core/db-protocol.js',
   'apps/cli/update.js',
   'packages/core/github-lock.js',
   'packages/core/queue.js',
@@ -116,6 +118,7 @@ function verify(path, version, integrity) {
     )
     const bin = join(cwd, 'node_modules', name, 'apps/cli/index.js')
     assert.equal(run(process.execPath, bin, '--version'), version)
+    assert.match(run(process.execPath, bin, 'db', '--help'), /db status/)
     assert.match(run(process.execPath, bin, 'queue', '--help'), /queue status/)
     assert.match(run(process.execPath, bin, 'lock', '--help'), /lock connect/)
     assert.match(run(process.execPath, bin, 'acceptance', '--help'), /acceptance verify/)
