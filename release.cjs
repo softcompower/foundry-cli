@@ -27,6 +27,10 @@ const files = [
   'apps/cli/github.js',
   'apps/cli/queue.js',
   'apps/cli/db.js',
+  'apps/cli/db-init.js',
+  'apps/cli/browser-login.js',
+  'packages/core/db-plan-error.js',
+  'packages/core/db-project.js',
   'packages/core/db-protocol.js',
   'apps/cli/update.js',
   'packages/core/github-lock.js',
@@ -119,6 +123,9 @@ function verify(path, version, integrity) {
     const bin = join(cwd, 'node_modules', name, 'apps/cli/index.js')
     assert.equal(run(process.execPath, bin, '--version'), version)
     assert.match(run(process.execPath, bin, 'db', '--help'), /db status/)
+    assert.match(run(process.execPath, bin, 'db', 'onboard', '--help'), /foundry db onboard dev/)
+    assert.match(run(process.execPath, bin, '--help'), /--browser.*whoami/)
+    assert.equal(JSON.parse(run(process.execPath, bin, 'whoami')).state, 'signed-out')
     assert.match(run(process.execPath, bin, 'queue', '--help'), /queue status/)
     assert.match(run(process.execPath, bin, 'lock', '--help'), /lock connect/)
     assert.match(run(process.execPath, bin, 'acceptance', '--help'), /acceptance verify/)
