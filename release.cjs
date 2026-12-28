@@ -34,6 +34,7 @@ const files = [
   'packages/core/db-protocol.js',
   'apps/cli/update.js',
   'packages/core/github-lock.js',
+  'packages/core/heartbeat.js',
   'packages/core/queue.js',
   'packages/core/diagnostics.js',
   'packages/core/acceptance.js',
