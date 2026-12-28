@@ -41,6 +41,9 @@ const files = [
   'packages/core/build-info.js',
   'packages/core/channel.js',
   'packages/core/bootstrap.js',
+  'packages/core/cleanup.js',
+  'apps/cli/cleanup.js',
+  'apps/cli/cleanup-summary.js',
   'packages/core/migration.js',
   'packages/core/cipher.js',
   'packages/core/credential-templates.js',
@@ -130,6 +133,7 @@ function verify(path, version, integrity) {
     assert.match(run(process.execPath, bin, 'queue', '--help'), /queue status/)
     assert.match(run(process.execPath, bin, 'lock', '--help'), /lock connect/)
     assert.match(run(process.execPath, bin, 'acceptance', '--help'), /acceptance verify/)
+    assert.match(run(process.execPath, bin, 'cleanup-scope', '--help'), /cleanup-scope .*--list.*--worktree.*--summary/)
     assert.match(run(process.execPath, bin, '--help'), /update --check/)
   } finally {
     rmSync(cwd, { recursive: true, force: true })
