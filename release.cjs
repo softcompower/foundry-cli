@@ -30,6 +30,7 @@ const files = [
   'apps/cli/db-init.js',
   'apps/cli/browser-login.js',
   'packages/core/db-plan-error.js',
+  'packages/core/db-notices.js',
   'packages/core/db-project.js',
   'packages/core/db-protocol.js',
   'apps/cli/update.js',
