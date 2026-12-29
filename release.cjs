@@ -43,6 +43,8 @@ const files = [
   'packages/core/build-info.js',
   'packages/core/channel.js',
   'packages/core/bootstrap.js',
+  'packages/core/host-kit.js',
+  'packages/core/runtime-bootstrap.js',
   'packages/core/cleanup.js',
   'apps/cli/cleanup.js',
   'apps/cli/cleanup-summary.js',
