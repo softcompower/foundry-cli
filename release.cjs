@@ -13,6 +13,7 @@ const commit = /^(?!0{40}$)[0-9a-f]{40}$/
 const sri = (data) => 'sha512-' + createHash('sha512').update(data).digest('base64')
 const files = [
   'apps/cli/index.js',
+  'apps/cli/host.js',
   'apps/cli/credentials.js',
   'apps/cli/ssh.js',
   'apps/cli/migration-credentials.js',
