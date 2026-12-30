@@ -161,9 +161,29 @@ function request(event, env) {
   return { mode, ticket, sha, version, publisherSha, integrity, runId: env.GITHUB_RUN_ID }
 }
 
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+async function fetchIdempotent(url, init) {
+  const testDelay = process.env.FOUNDRY_TEST_RETRY_MS !== undefined ? Number(process.env.FOUNDRY_TEST_RETRY_MS) : undefined
+  const delays = testDelay !== undefined ? [testDelay, testDelay] : [1500, 3500]
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch(url, init)
+      if ((res.status === 408 || res.status === 429 || res.status >= 500) && attempt < delays.length) {
+        await res.body?.cancel().catch(() => {})
+        await wait(delays[attempt])
+        continue
+      }
+      return res
+    } catch (error) {
+      if (attempt >= delays.length) throw error
+      await wait(delays[attempt])
+    }
+  }
+}
+
 async function approved(input) {
   assert.equal(input.mode, 'publish')
-  const response = await fetch('https://foundry.softcompower.com/api/cli-release/check', {
+  const response = await fetchIdempotent('https://foundry.softcompower.com/api/cli-release/check', {
     method: 'POST',
     body: JSON.stringify(input),
     headers: { 'content-type': 'application/json' },
@@ -175,7 +195,7 @@ async function approved(input) {
 
 async function publishable(version) {
   const read = (v) =>
-    fetch(registry + name.replace('/', '%2f') + '/' + v, {
+    fetchIdempotent(registry + name.replace('/', '%2f') + '/' + v, {
       signal: AbortSignal.timeout(15000),
       redirect: 'error',
     })
@@ -240,6 +260,10 @@ async function main(step) {
 module.exports = { verify, request, approved, publishable, sri }
 if (require.main === module)
   main(process.argv[2]).catch((error) => {
-    console.error('Release step failed:', error.code || 'verification failed')
+    const causeCode =
+      error && typeof error === 'object' && error.cause && typeof error.cause === 'object'
+        ? error.cause.code
+        : undefined
+    console.error('Release step failed:', error?.code || causeCode || error?.name || 'verification failed')
     process.exitCode = 1
   })
