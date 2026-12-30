@@ -16,14 +16,7 @@ const files = [
   'apps/cli/host.js',
   'apps/cli/credentials.js',
   'apps/cli/ssh.js',
-  'apps/cli/migration-credentials.js',
   'apps/cli/install.js',
-  'apps/cli/migrate.js',
-  'apps/cli/handoff.js',
-  'apps/cli/luapi.js',
-  'apps/cli/macawake.js',
-  'apps/cli/miudesk.js',
-  'apps/cli/legacy.js',
   'apps/cli/onboarding.js',
   'apps/cli/github.js',
   'apps/cli/queue.js',
@@ -48,7 +41,6 @@ const files = [
   'packages/core/cleanup.js',
   'apps/cli/cleanup.js',
   'apps/cli/cleanup-summary.js',
-  'packages/core/migration.js',
   'packages/core/cipher.js',
   'packages/core/credential-templates.js',
   'packages/core/release.js',
@@ -73,6 +65,7 @@ function verify(path, version, integrity) {
       cwd,
       encoding: 'utf8',
       timeout: 60000,
+      maxBuffer: 16 * 1024 * 1024,
       stdio: 'pipe',
       env: { PATH: process.env.PATH, HOME: cwd, npm_config_offline: 'true', CI: 'true' },
     }).trim()
@@ -90,6 +83,10 @@ function verify(path, version, integrity) {
         content,
       ),
       'private configuration found',
+    )
+    assert(
+      !/miudesk|macawake|askindoll|luapi|shopdesk|hagoot/i.test(content),
+      'project-specific identifier found',
     )
     const manifest = JSON.parse(run('tar', '-xzOf', archive, 'package/package.json'))
     assert.deepEqual(manifest, {
