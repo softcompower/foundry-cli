@@ -14,6 +14,7 @@ const sri = (data) => 'sha512-' + createHash('sha512').update(data).digest('base
 const files = [
   'apps/cli/index.js',
   'apps/cli/host.js',
+  'apps/cli/propose.js',
   'apps/cli/credentials.js',
   'apps/cli/ssh.js',
   'apps/cli/install.js',
@@ -43,7 +44,9 @@ const files = [
   'apps/cli/cleanup-summary.js',
   'packages/core/cipher.js',
   'packages/core/credential-templates.js',
+  'packages/core/proposal-coverage.js',
   'packages/core/release.js',
+  'packages/core/skill-diff.js',
   'packages/core/skill-files.js',
   'packages/core/version.js',
 ]
@@ -135,6 +138,8 @@ function verify(path, version, integrity) {
     assert.match(run(process.execPath, bin, 'lock', '--help'), /lock connect/)
     assert.match(run(process.execPath, bin, 'acceptance', '--help'), /acceptance verify/)
     assert.match(run(process.execPath, bin, 'cleanup-scope', '--help'), /cleanup-scope .*--list.*--worktree.*--summary/)
+    assert.match(run(process.execPath, bin, 'propose', '--help'), /propose list[\s\S]*propose show/)
+    assert.match(run(process.execPath, bin, 'host', '--help'), /host ssh-check[\s\S]*host preflight/)
     assert.match(run(process.execPath, bin, '--help'), /update --check/)
   } finally {
     rmSync(cwd, { recursive: true, force: true })
